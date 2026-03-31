@@ -1,18 +1,18 @@
-# 🛡️ AI Threat Modeler v2
+# Gurkha Shield
 
-**Open-source threat modeling tool for AI/LLM/Agentic systems.**
+**Open-source threat modeling tool for AI, LLM, and Agentic systems.**
 
-Describe your AI architecture in plain English → get a visual threat model with mitigations across 5 security frameworks.
+Describe your AI architecture in plain English — get a visual threat model with mitigations across 5 security frameworks.
 
-## 🎯 What It Does
+## What It Does
 
-1. **Describe** your AI system in natural language
+1. **Describe** your AI system in natural language (or use the guided questionnaire)
 2. **Claude API** parses it into a structured architecture (components, connections, trust boundaries)
-3. **Visual architecture diagram** generated with threat overlays
-4. **31+ threats** identified across 5 frameworks with severity scores and MITRE ATLAS mappings
-5. **Export** as JSON, Markdown, or GitHub Actions CI/CD YAML
+3. **Visual architecture diagram** with interactive threat overlays
+4. **31+ threats** identified across 5 frameworks with topology-aware risk scoring and MITRE ATLAS mappings
+5. **Export** as JSON, Markdown, PDF, or GitHub Actions CI/CD YAML with SARIF
 
-## 🏗️ Frameworks Covered
+## Frameworks Covered
 
 | Framework | Count | IDs |
 |-----------|-------|-----|
@@ -22,71 +22,77 @@ Describe your AI architecture in plain English → get a visual threat model wit
 | NIST AI RMF | 4 governance gaps | GOV01–GOV04 |
 | MITRE ATLAS | Technique mappings | AML.T0xxx |
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
-# 1. Clone
-git clone https://github.com/your-username/ai-threat-modeler.git
-cd ai-threat-modeler
-
-# 2. Install
+git clone https://github.com/castasint/gurkha-shield.git
+cd gurkha-shield
 npm install
-
-# 3. Run
 npm run dev
 ```
 
-Open http://localhost:3000 — enter your Anthropic API key (stored in localStorage only).
+Open http://localhost:5173 — enter your Anthropic API key (stored in localStorage only).
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
 ├── components/
-│   ├── diagram/ArchitectureDiagram.jsx   # SVG architecture viz
-│   ├── modals/index.jsx                  # All modal dialogs
-│   └── shared/index.jsx                  # SeverityBar, PillarBadges, ThreatCard
+│   ├── diagram/          # Architecture diagrams (SVG + React Flow)
+│   ├── modals/           # Add component, export, CI/CD, save/load dialogs
+│   ├── shared/           # SeverityBar, PillarBadges, ThreatCard, ThreatBrowser
+│   └── steps/            # Guided questionnaire mode
 ├── data/
-│   ├── constants.js                      # Colors, icons, types
-│   └── threats.js                        # 31-threat DB with ATLAS
+│   ├── threats.js        # 31-threat database with ATLAS mappings
+│   ├── constants.js      # Colors, icons, component types, STRIDE config
+│   ├── compliance.js     # EU AI Act, SOC 2, ISO 42001, NIST AI RMF mappings
+│   ├── resources.js      # Real-world incidents, plain English explanations
+│   └── glossary.js       # Terminology definitions
 ├── utils/
-│   ├── api.js                            # Claude API (native fetch only)
-│   ├── exporters.js                      # JSON, Markdown, CI/CD YAML
-│   ├── storage.js                        # localStorage persistence
-│   └── threatEngine.js                   # Threat ID engine & risk scoring
-├── App.jsx                               # Main app — 4-step flow
-├── index.css                             # Tailwind + print styles
-└── main.jsx                              # React entry
+│   ├── api.js            # Claude API integration
+│   ├── threatEngine.js   # Topology-aware threat scoring engine
+│   ├── attackPaths.js    # Multi-step attack chain detection
+│   ├── exporters.js      # JSON, Markdown, PDF, GitHub Actions YAML export
+│   ├── flowAdapter.js    # Architecture to React Flow conversion
+│   └── storage.js        # localStorage persistence
+├── App.jsx               # Main app — 4-step workflow
+├── index.css             # Tailwind + print styles
+└── main.jsx              # React entry point
 ```
 
-## 🔧 Key Features
+## Key Features
 
-- **NL → Architecture** — Claude parses your description into structured components
-- **Visual Diagram** — Layered SVG with trust boundaries and threat badges
-- **Editable Architecture** — Add/remove components and connections post-generation
-- **Custom Threats** — Define your own with ATLAS mappings
-- **Export** — JSON schema, Markdown report, GitHub Actions YAML with SARIF
-- **CI/CD Gates** — Block on critical threats, warn on high, SARIF for GitHub Security tab
-- **Save/Load** — Persist models in localStorage
-- **Zero backend** — 100% client-side, API key stays in your browser
+- **Natural Language Parsing** — Claude converts plain English to structured architecture
+- **Topology-Aware Risk Scoring** — Threats scored based on connections, boundary crossings, sensitivity, chain depth
+- **Interactive Risk Analysis** — Expandable cards with impact details, recommendations, and related threats
+- **Component Risk Matrix** — Per-component threat breakdown with sensitivity, connections, and top threats
+- **Attack Chain Detection** — Multi-step attack paths with real-world incident references
+- **STRIDE Classification** — All 31 threats mapped to STRIDE categories
+- **Compliance Mapping** — EU AI Act, SOC 2, ISO 42001, NIST AI RMF cross-referencing
+- **Visual Diagrams** — Layered SVG with trust boundaries and React Flow interactive editor
+- **Multi-Format Export** — JSON, Markdown, PDF, GitHub Actions YAML with SARIF
+- **CI/CD Security Gates** — Block on critical threats, warn on high
+- **Remediation Tracking** — Mark threats as open, in progress, mitigated, accepted, or deferred
+- **Custom Threats** — Define your own with ATLAS technique mappings
+- **Guided Questionnaire** — Step-by-step input for users unfamiliar with their architecture
+- **Save/Load** — Persist threat models in localStorage
+- **Zero Backend** — 100% client-side, no telemetry, no tracking
 
-## 🔐 Privacy
+## Privacy
 
 - API key stored in localStorage only, sent only to api.anthropic.com
 - No backend, no telemetry, no tracking
-- Pure browser fetch API — no axios
-
-## 🤝 Contributing
-
-Areas that need help: more threats, drag-and-drop diagram editing, PDF export, STIX/TAXII format, EU AI Act mapping, unit tests.
-
-## 📄 License
-
-MIT
+- Pure browser fetch API
 
 ## Tech Stack
 
-- Vite + React 18
+- React 18 + Vite 5
 - Tailwind CSS
-- Lucide React icons
+- React Flow (interactive diagrams)
+- Lucide React (icons)
+- jsPDF (PDF export)
 - Anthropic Claude API (native fetch)
+
+## License
+
+MIT
